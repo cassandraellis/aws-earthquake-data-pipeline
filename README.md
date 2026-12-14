@@ -216,24 +216,3 @@ Five observations had a magnitude of 9.0 or higher. The largest was magnitude 9.
 | [live-results.txt](live-results.txt) | Recorded AWS acceptance results |
 | [local-results.txt](local-results.txt) | Recorded offline test results |
 | [results.txt](results.txt) | Original replay and deployment results |
-
-## Run the project locally
-
-Python 3.11 or later is required.
-
-```bash
-git clone https://github.com/cassandraellis/aws-earthquake-data-pipeline.git
-cd aws-earthquake-data-pipeline
-python3 -B -m unittest -v
-python3 pipeline.py
-```
-
-The offline tests do not require AWS credentials or active cloud infrastructure. The local replay splits the original 20 observations into 19 plus one; the AWS acceptance test uses 20 plus one.
-
-For AWS deployment prerequisites, cost considerations and the historical deployment sequence, refer to [DEPLOYMENT.md](DEPLOYMENT.md). Do not run the inactive DMS deployment prototype against existing resources.
-
-## Current scope
-
-This project demonstrates a deployed and tested AWS data engineering pipeline using historical earthquake observations. Delivery is at least once, with duplicate handling for immutable records. Downstream failures after acknowledgment require replay from S3 before object expiration. UTC minute is unique for this dataset only.
-
-Recurring ingestion is disabled. The project does not maintain a live USGS subscription or a continuously running earthquake monitoring service.
