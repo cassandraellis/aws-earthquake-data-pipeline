@@ -6,6 +6,8 @@ This project uses historical earthquake data to demonstrate incremental data ing
 
 The project was deployed and tested in AWS US East (Ohio). PostgreSQL triggers were used for change data capture because the AWS account policy restricted access to DMS.
 
+**AWS test results:** 20 initial records + 1 incremental record · 21/21 reconciled · 7/7 offline tests passed
+
 ## Data
 
 The initial dataset contains 20 observations from the [USGS historical earthquake table](https://www.usgs.gov/programs/earthquake-hazards/science/20-largest-earthquakes-world). The [July 2025 Kamchatka earthquake](https://earthquake.usgs.gov/earthquakes/eventpage/at00t06p1k/origin/detail), with a magnitude of 8.8, was added separately to test incremental ingestion.
@@ -86,7 +88,23 @@ The original 20 records were already present in DynamoDB from an earlier replay,
 
 ## SQL analysis
 
-The SQL report groups observations by decade and calculates event counts, maximum magnitude and the number of events with magnitude 9.0 or higher.
+The [SQL report](report.sql) groups observations by decade and calculates event counts, maximum magnitude and the number of events with magnitude 9.0 or higher.
+
+**Observations by decade**
+
+| Decade | Record count |
+| --- | --- |
+| 1900s | █ 1 |
+| 1920s | ██ 2 |
+| 1930s | ██ 2 |
+| 1940s | █ 1 |
+| 1950s | ███ 3 |
+| 1960s | ████ 4 |
+| 2000s | ████ 4 |
+| 2010s | ███ 3 |
+| 2020s | █ 1 |
+
+**SQL report results**
 
 | Decade | Events | Maximum magnitude | Magnitude 9.0+ |
 | --- | ---: | ---: | ---: |
@@ -105,7 +123,7 @@ Five observations had a magnitude of 9.0 or higher. The largest was magnitude 9.
 
 ## Tools and services
 
-| | |
+| Component | Technology |
 | --- | --- |
 | Languages | Python, SQL |
 | Database | Amazon RDS (PostgreSQL 18.3), DynamoDB |
