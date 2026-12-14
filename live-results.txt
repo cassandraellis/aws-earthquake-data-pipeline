@@ -1,0 +1,7 @@
+Rolled back insert produced no change
+S3 verified raw/quakeflow/events/pg-26ad2f962e8de63d77d7c4d416e5e6f26b7e7cef90349be6642fa8846420f6bb.csv 20
+RDS, DynamoDB matched 20 pending 0
+S3 verified raw/quakeflow/events/pg-ae5d401cfec1bf65487342a90fceb1a0189b4bc79bb50824dff4c2fa069be34b.csv 1
+RDS, DynamoDB matched 21 pending 0
+SQL decade report [['1900s', '1', '8.8', '0'], ['1920s', '2', '8.5', '0'], ['1930s', '2', '8.5', '0'], ['1940s', '1', '8.6', '0'], ['1950s', '3', '9.0', '1'], ['1960s', '4', '9.5', '2'], ['2000s', '4', '9.1', '1'], ['2010s', '3', '9.1', '1'], ['2020s', '1', '8.8', '0']]
+Duplicate insert suppressed

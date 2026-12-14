@@ -1,0 +1,76 @@
+test_contract (test_pipeline.Checks.test_contract) ... ok
+test_location (test_pipeline.Checks.test_location) ... ok
+test_plan (test_pipeline.Checks.test_plan) ... ok
+test_reject (test_pipeline.Checks.test_reject) ... ok
+test_report (test_pipeline.Checks.test_report) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.009s
+
+OK
+Reconciled 19
+Reconciled 20
+Reconciled 19
+Reconciled 20
+[
+  [
+    "1900s",
+    1,
+    8.8,
+    0
+  ],
+  [
+    "1920s",
+    2,
+    8.5,
+    0
+  ],
+  [
+    "1930s",
+    2,
+    8.5,
+    0
+  ],
+  [
+    "1940s",
+    1,
+    8.6,
+    0
+  ],
+  [
+    "1950s",
+    3,
+    9,
+    1
+  ],
+  [
+    "1960s",
+    4,
+    9.5,
+    2
+  ],
+  [
+    "2000s",
+    4,
+    9.1,
+    1
+  ],
+  [
+    "2010s",
+    3,
+    9.1,
+    1
+  ]
+]
+
+AWS downstream run · us-east-2
+Successfully created/updated stack - quakeflow-downstream
+19 records verified
+20 records verified and Glue location confirmed
+
+Deployment checks
+quakeflow-ingestion CREATE_COMPLETE
+quakeflow-downstream CREATE_COMPLETE
+quakeflow-poll DISABLED
+S3 expiration enabled 14 days
+Lambda logs retained 7 days across all three groups

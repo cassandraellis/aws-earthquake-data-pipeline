@@ -1,0 +1,14 @@
+test_contract (test_pipeline.Checks.test_contract) ... ok
+test_location (test_pipeline.Checks.test_location) ... ok
+test_plan (test_pipeline.Checks.test_plan) ... ok
+test_reject (test_pipeline.Checks.test_reject) ... ok
+test_report (test_pipeline.Checks.test_report) ... ok
+test_empty (test_relay.Delivery.test_empty) ... ok
+test_retry (test_relay.Delivery.test_retry) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.012s
+
+OK
+Reconciled 19
+Reconciled 20
